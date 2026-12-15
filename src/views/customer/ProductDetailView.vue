@@ -4,18 +4,19 @@ import { ArrowLeft, Heart, Minus, Plus, ShoppingBag } from 'lucide-vue-next'
 import { useRoute, useRouter } from 'vue-router'
 import ImageGallery from '../../components/product/ImageGallery.vue'
 import ProductCard from '../../components/product/ProductCard.vue'
-import { getProduct, getProducts } from '../../services/productService'
+import { useStoreProducts } from '../../composables/useStoreProducts'
 import { useCartStore } from '../../stores/cart'
 import { useWishlistStore } from '../../stores/wishlist'
 const route = useRoute()
 const router = useRouter()
-const product = computed(() => getProduct(route.params.id))
+const { products, loading, error } = useStoreProducts()
+const product = computed(() => products.value.find((item) => item.id === route.params.id))
 const cart = useCartStore()
 const wishlist = useWishlistStore()
 const size = ref('')
 const quantity = ref(1)
 const added = ref(false)
-const related = getProducts().filter((item) => item.category === product.value?.category && item.id !== route.params.id).slice(0, 3)
+const related = computed(() => products.value.filter((item) => item.category === product.value?.category && item.id !== route.params.id).slice(0, 3))
 function addToCart() {
   if (product.value.sizes.length > 1 && !size.value) return
   cart.add(product.value, size.value || product.value.sizes[0], quantity.value)
@@ -24,7 +25,9 @@ function addToCart() {
 }
 </script>
 <template>
-  <div v-if="product" class="container detail">
+  <div v-if="loading" class="container empty-state missing"><h2>Loading this piece...</h2></div>
+  <div v-else-if="error" class="container empty-state missing"><h2>{{ error }}</h2></div>
+  <div v-else-if="product" class="container detail">
     <RouterLink to="/shop" class="back"><ArrowLeft :size="14" /> Back to the collection</RouterLink>
     <div class="detail-grid"><ImageGallery :product="product" /><section class="product-copy"><span class="eyebrow">{{ product.category }} / {{ product.color }}</span><h1 class="serif">{{ product.name }}</h1><div class="price">${{ product.price }} <del v-if="product.compareAt">${{ product.compareAt }}</del></div><p class="description">{{ product.description }}</p><p class="stock">{{ product.stock > 0 ? 'In stock — ready to ship' : 'Currently out of stock' }}</p>
       <div v-if="product.sizes.length > 1" class="size-select"><div class="label-row"><span>Choose your size</span><RouterLink to="/support">Size guide</RouterLink></div><div class="sizes"><button v-for="option in product.sizes" :key="option" :class="{ active: size === option }" @click="size = option">{{ option }}</button></div><small v-if="!size" class="size-hint">Please select a size</small></div>

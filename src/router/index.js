@@ -55,8 +55,10 @@ const router = createRouter({
   ],
 })
 
-router.beforeEach((to) => {
-  if (to.matched.some((record) => record.meta.admin) && !useAuthStore().isAdmin) return '/admin/login'
+router.beforeEach(async (to) => {
+  if (to.matched.some((record) => record.meta.admin) && !await useAuthStore().ensureAdminSession()) {
+    return '/admin/login'
+  }
 })
 
 export default router

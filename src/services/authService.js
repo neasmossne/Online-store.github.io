@@ -2,10 +2,7 @@ const SESSION_KEY = 'fashion_store'
 
 export function login(email, password, role = 'customer') {
   if (!email || !password) throw new Error('Email and password are required.')
-  if (role === 'admin' && (email !== 'admin@fashio.com' || password !== 'admin123')) {
-    throw new Error('Invalid admin credentials.')
-  }
-  const user = { name: role === 'admin' ? 'fashion Admin' : email.split('@')[0], email, role }
+  const user = { name: email.split('@')[0], email, role }
   localStorage.setItem(SESSION_KEY, JSON.stringify(user))
   localStorage.setItem('fashion-token', `demo-${role}-${Date.now()}`)
   return user

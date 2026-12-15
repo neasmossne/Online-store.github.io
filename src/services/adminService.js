@@ -1,12 +1,11 @@
 import { getOrders } from './orderService'
-import { getProducts } from './productService'
 
-export function getDashboardStats() {
+export function getDashboardStats(productsCount) {
   const orders = getOrders()
   return {
     revenue: orders.reduce((sum, order) => sum + Number(order.total || 0), 0),
     orders: orders.length,
-    products: getProducts().length,
+    products: productsCount,
     customers: new Set(orders.map((order) => order.customer?.email).filter(Boolean)).size,
   }
 }
