@@ -5,6 +5,7 @@ import ProductCard from '../../components/product/ProductCard.vue'
 import FilterSidebar from '../../components/product/FilterSidebar.vue'
 import { useStoreProducts } from '../../composables/useStoreProducts'
 import { useRoute } from 'vue-router'
+import { t } from '../../i18n'
 const route = useRoute()
 const { products, loading, error } = useStoreProducts()
 const query = ref('')
@@ -29,10 +30,10 @@ const filtered = computed(() => {
 </script>
 <template>
   <div class="container">
-    <header class="page-heading"><span class="eyebrow">The Maison collection</span><h1 class="serif">The things you'll reach for.</h1><p>Thoughtful pieces, made for wherever the day takes you.</p></header>
-    <div class="toolbar"><label class="search"><Search :size="16" /><input v-model="query" placeholder="Search the collection" aria-label="Search products"></label><span class="result-count">{{ filtered.length }} pieces</span><label class="sort">Sort by <select v-model="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name</option></select></label></div>
-    <p v-if="loading" class="catalog-message">Loading the collection...</p><p v-else-if="error" class="catalog-message">{{ error }}</p>
-    <div v-else class="shop-layout"><FilterSidebar v-model="filters" :categories="categories" :class="{ 'mobile-open': mobileFiltersOpen }" /><button class="mobile-filter" @click="mobileFiltersOpen = !mobileFiltersOpen"><SlidersHorizontal :size="15" /> {{ mobileFiltersOpen ? 'Hide filters' : 'Filters' }}</button><div v-if="filtered.length" class="product-grid"><ProductCard v-for="product in filtered" :key="product.id" :product="product" /></div><div v-else class="empty-state shop-empty"><h2>Nothing here just yet.</h2><p class="muted">Try adjusting your filters to find your next favourite.</p><button class="btn btn-outline" @click="filters = {}; query = ''">Clear filters</button></div></div>
+    <header class="page-heading"><span class="eyebrow">{{ t('shop.eyebrow') }}</span><h1 class="serif">{{ t('shop.heading') }}</h1><p>{{ t('shop.intro') }}</p></header>
+    <div class="toolbar"><label class="search"><Search :size="16" /><input v-model="query" :placeholder="t('shop.search')" :aria-label="t('shop.searchLabel')"></label><span class="result-count">{{ filtered.length }} {{ t('shop.pieces') }}</span><label class="sort">{{ t('shop.sortBy') }} <select v-model="sort"><option value="featured">{{ t('shop.featured') }}</option><option value="low">{{ t('shop.priceLow') }}</option><option value="high">{{ t('shop.priceHigh') }}</option><option value="name">{{ t('shop.name') }}</option></select></label></div>
+    <p v-if="loading" class="catalog-message">{{ t('catalog.loading') }}</p><p v-else-if="error" class="catalog-message">{{ t(error) }}</p>
+    <div v-else class="shop-layout"><FilterSidebar v-model="filters" :categories="categories" :class="{ 'mobile-open': mobileFiltersOpen }" /><button class="mobile-filter" @click="mobileFiltersOpen = !mobileFiltersOpen"><SlidersHorizontal :size="15" /> {{ mobileFiltersOpen ? t('shop.hideFilters') : t('shop.filters') }}</button><div v-if="filtered.length" class="product-grid"><ProductCard v-for="product in filtered" :key="product.id" :product="product" /></div><div v-else class="empty-state shop-empty"><h2>{{ t('shop.emptyTitle') }}</h2><p class="muted">{{ t('shop.emptyText') }}</p><button class="btn btn-outline" @click="filters = {}; query = ''">{{ t('shop.clearFilters') }}</button></div></div>
   </div>
 </template>
 <style scoped>

@@ -2,15 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{font-family:"DM Sans",sans-serif;color:#25251f;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:"DM Sans","Noto Sans Khmer","Khmer OS System",sans-serif;color:#25251f;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 body{margin:0;min-width:320px}
+.customer-site{--store-bg:#fff;--store-surface:#fff;--store-soft:#f7f5f0;--store-text:#25251f;--store-muted:#77786e;--store-border:#e8e7e1;min-height:100vh;background:var(--store-bg);color:var(--store-text);font-weight:600}
+.customer-site.theme-dark{--store-bg:#1e1f1b;--store-surface:#292a25;--store-soft:#32332d;--store-text:#f2f1e9;--store-muted:#b8baae;--store-border:#44463d;color-scheme:dark}
+.customer-site.theme-dark .nav-shell{background:var(--store-surface);border-color:var(--store-border)}
+.customer-site.theme-dark .eyebrow,.customer-site.theme-dark .muted,.customer-site.theme-dark .page-heading p,.customer-site.theme-dark .result-count,.customer-site.theme-dark .sort,.customer-site.theme-dark .catalog-message,.customer-site.theme-dark .back,.customer-site.theme-dark .description,.customer-site.theme-dark .label-row a,.customer-site.theme-dark .details-list p,.customer-site.theme-dark .cart-head,.customer-site.theme-dark .item-info span,.customer-site.theme-dark .item-info small,.customer-site.theme-dark .summary>small,.customer-site.theme-dark .summary>p,.customer-site.theme-dark .steps,.customer-site.theme-dark .form-grid label,.customer-site.theme-dark .delivery-option small,.customer-site.theme-dark .mini-item small,.customer-site.theme-dark .order-summary>p,.customer-site.theme-dark .intro,.customer-site.theme-dark .invoice-item small,.customer-site.theme-dark .payment-note,.customer-site.theme-dark .payment-head p,.customer-site.theme-dark .methods small,.customer-site.theme-dark .card-input label,.customer-site.theme-dark .khqr,.customer-site.theme-dark .secure,.customer-site.theme-dark .stage small,.customer-site.theme-dark .remove,.customer-site.theme-dark .remove-mobile,.customer-site.theme-dark .price del{color:var(--store-muted)}
+.customer-site.theme-dark :is(.table-wrap,.auth-card,.welcome,.summary,.order-summary,.payment-grid aside,.invoice-top,.khqr,.empty-state,.methods button,.delivery-option,.stage,.dot,.qty-control,.quantity,.quantity button,.sizes button,.save,.item-image,.product-image,.badge,.heart,.quick-add,.thumbs button,.main-image,.qr,.sort select){background-color:var(--store-surface);color:var(--store-text)}
+.customer-site.theme-dark .methods button.selected{background-color:var(--store-soft)}
+.customer-site.theme-dark :is(input,textarea,select,.field){background-color:var(--store-bg);color:var(--store-text);border-color:var(--store-border)}
+.customer-site.theme-dark .search input,.customer-site.theme-dark .switch button,.customer-site.theme-dark .filter-head button,.customer-site.theme-dark .filter-title,.customer-site.theme-dark .filter-options button,.customer-site.theme-dark .qty-control button{color:var(--store-text)}
+.customer-site.theme-dark .btn:not(.btn-outline){background:#e8e6dc;border-color:#e8e6dc;color:#25251f}
+.customer-site.theme-dark .btn-outline{color:var(--store-text);border-color:var(--store-border)}
+.customer-site.theme-dark :is(.toolbar,.cart-head,.cart-item,.details-list,.details-list details,.invoice,.invoice-item,.payment-note,.track-info,.methods,.delivery-option,.qty-control,.quantity,.sizes button,.save,.filters section,.filter-head,.account-links a){border-color:var(--store-border)}
+.customer-site.theme-dark .timeline:before{background:var(--store-border)}
+.customer-site.theme-dark .check{background:#3a4634;color:#c1d5b3}
+.customer-site.theme-dark .size-hint,.customer-site.theme-dark .error{color:#f0a08d}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
 .container{width:min(1280px,calc(100% - 64px));margin-inline:auto}
-.serif{font-family:"Playfair Display",serif}
+.serif{font-family:"Playfair Display","Noto Serif Khmer","Noto Sans Khmer",serif}
 .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#77786e}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border:1px solid #25251f;background:#25251f;color:#fff;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:.2s}
 .btn:hover{background:#5e6650;border-color:#5e6650}

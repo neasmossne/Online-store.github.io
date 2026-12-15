@@ -11,7 +11,7 @@ export function useStoreProducts() {
       products.value = await fetchStoreProducts()
     } catch (cause) {
       console.error('Unable to load the Supabase product catalog:', cause)
-      error.value = 'We could not load the collection. Please try again later.'
+      error.value = 'catalog.error'
     } finally {
       loading.value = false
     }

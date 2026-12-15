@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from 'vue'
+import { localizeProduct, t } from '../../i18n'
 const props = defineProps({ categories: { type: Array, default: () => [] }, modelValue: { type: Object, default: () => ({}) } })
 const emit = defineEmits(['update:modelValue'])
 const expanded = ref('Category')
@@ -8,11 +9,11 @@ function chooseCategory(category) { update('category', props.modelValue.category
 </script>
 <template>
   <aside class="filters">
-    <div class="filter-head"><span class="eyebrow">Refine by</span><button @click="emit('update:modelValue', {})">Clear all</button></div>
-    <section><button class="filter-title" @click="expanded = expanded === 'Category' ? '' : 'Category'">Category <span>＋</span></button><div v-if="expanded === 'Category'" class="filter-options"><button v-for="category in categories" :key="category" :class="{ selected: modelValue.category === category }" @click="chooseCategory(category)">{{ category }}</button></div></section>
-    <section><button class="filter-title" @click="expanded = expanded === 'Price' ? '' : 'Price'">Price <span>＋</span></button><div v-if="expanded === 'Price'" class="filter-options"><label>Up to ${{ modelValue.maxPrice || 200 }}</label><input type="range" min="20" max="200" step="5" :value="modelValue.maxPrice || 200" @input="update('maxPrice', Number($event.target.value))"></div></section>
-    <section><button class="filter-title" @click="expanded = expanded === 'Color' ? '' : 'Color'">Color <span>＋</span></button><div v-if="expanded === 'Color'" class="filter-options swatches"><button v-for="color in ['Ivory', 'Olive', 'Sand', 'Chestnut', 'Sage', 'Natural']" :key="color" :class="{ selected: modelValue.color === color }" @click="update('color', modelValue.color === color ? '' : color)">{{ color }}</button></div></section>
-    <section><button class="filter-title" @click="expanded = expanded === 'Size' ? '' : 'Size'">Size <span>＋</span></button><div v-if="expanded === 'Size'" class="sizes"><button v-for="size in ['XS', 'S', 'M', 'L', 'XL']" :key="size" :class="{ selected: modelValue.size === size }" @click="update('size', modelValue.size === size ? '' : size)">{{ size }}</button></div></section>
+    <div class="filter-head"><span class="eyebrow">{{ t('filter.refine') }}</span><button @click="emit('update:modelValue', {})">{{ t('filter.clearAll') }}</button></div>
+    <section><button class="filter-title" @click="expanded = expanded === 'Category' ? '' : 'Category'">{{ t('filter.category') }} <span>＋</span></button><div v-if="expanded === 'Category'" class="filter-options"><button v-for="category in categories" :key="category" :class="{ selected: modelValue.category === category }" @click="chooseCategory(category)">{{ localizeProduct({ category }, 'category') }}</button></div></section>
+    <section><button class="filter-title" @click="expanded = expanded === 'Price' ? '' : 'Price'">{{ t('filter.price') }} <span>＋</span></button><div v-if="expanded === 'Price'" class="filter-options"><label>{{ t('filter.upTo') }} ${{ modelValue.maxPrice || 200 }}</label><input type="range" min="20" max="200" step="5" :value="modelValue.maxPrice || 200" @input="update('maxPrice', Number($event.target.value))"></div></section>
+    <section><button class="filter-title" @click="expanded = expanded === 'Color' ? '' : 'Color'">{{ t('filter.color') }} <span>＋</span></button><div v-if="expanded === 'Color'" class="filter-options swatches"><button v-for="color in ['Ivory', 'Olive', 'Sand', 'Chestnut', 'Sage', 'Natural']" :key="color" :class="{ selected: modelValue.color === color }" @click="update('color', modelValue.color === color ? '' : color)">{{ localizeProduct({ color }, 'color') }}</button></div></section>
+    <section><button class="filter-title" @click="expanded = expanded === 'Size' ? '' : 'Size'">{{ t('filter.size') }} <span>＋</span></button><div v-if="expanded === 'Size'" class="sizes"><button v-for="size in ['XS', 'S', 'M', 'L', 'XL']" :key="size" :class="{ selected: modelValue.size === size }" @click="update('size', modelValue.size === size ? '' : size)">{{ size }}</button></div></section>
   </aside>
 </template>
 <style scoped>

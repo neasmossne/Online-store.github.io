@@ -12,7 +12,6 @@ import OrderConfirmationView from '../views/customer/OrderConfirmationView.vue'
 import MyOrdersView from '../views/customer/MyOrdersView.vue'
 import OrderTrackingView from '../views/customer/OrderTrackingView.vue'
 import AccountView from '../views/customer/AccountView.vue'
-import SupportView from '../views/customer/SupportView.vue'
 import WishlistView from '../views/customer/WishlistView.vue'
 import AdminLoginView from '../views/admin/AdminLoginView.vue'
 import DashboardView from '../views/admin/DashboardView.vue'
@@ -38,7 +37,6 @@ const router = createRouter({
       { path: 'my-orders', component: MyOrdersView },
       { path: 'track/:id', component: OrderTrackingView },
       { path: 'account', component: AccountView },
-      { path: 'support', component: SupportView },
       { path: 'wishlist', component: WishlistView },
     ] },
     { path: '/admin/login', component: AdminLoginView },

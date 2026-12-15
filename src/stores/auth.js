@@ -1,15 +1,18 @@
 import { defineStore } from 'pinia'
-import { currentUser, login, logout, register } from '../services/authService'
+import { logout } from '../services/authService'
 import { supabase } from '../services/supabase'
 
+function customerUser(user) {
+  const email = user.email || ''
+  return {
+    name: user.user_metadata?.name || email.split('@')[0] || email,
+    email,
+    role: 'customer',
+  }
+}
+
 export const useAuthStore = defineStore('auth', {
-  state: () => {
-    const user = currentUser()
-    return {
-      user: user?.role === 'admin' ? null : user,
-      isSupabaseAdmin: false,
-    }
-  },
+  state: () => ({ user: null, isSupabaseAdmin: false }),
   getters: {
     isAdmin: (state) => state.isSupabaseAdmin && state.user?.role === 'admin',
     isLoggedIn: (state) => Boolean(state.user),
@@ -60,20 +63,75 @@ export const useAuthStore = defineStore('auth', {
       }
     },
     async signIn(email, password) {
-      const { error } = await supabase.auth.signOut()
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email.trim(),
+        password,
+      })
       if (error) {
-        throw new Error(`Unable to clear the existing session: ${error.message}`)
+        throw new Error(`Unable to sign in: ${error.message}`)
       }
+
+      if (data.user.app_metadata?.role === 'admin') {
+        const { error: signOutError } = await supabase.auth.signOut()
+        this.isSupabaseAdmin = false
+        this.user = null
+        if (signOutError) {
+          throw new Error(`This admin account cannot use customer sign-in, and sign-out failed: ${signOutError.message}`)
+        }
+        throw new Error('Admin accounts must sign in through the admin login page.')
+      }
+
+      logout()
       this.isSupabaseAdmin = false
-      this.user = login(email, password, 'customer')
+      this.user = customerUser(data.user)
     },
-    async signUp(name, email, password) {
-      const { error } = await supabase.auth.signOut()
-      if (error) {
-        throw new Error(`Unable to clear the existing session: ${error.message}`)
+    async signUp(email, password) {
+      if (password.length < 8) {
+        throw new Error('Password must be at least 8 characters.')
       }
+
+      const { data, error } = await supabase.auth.signUp({
+        email: email.trim(),
+        password,
+      })
+      if (error) {
+        throw new Error(`Unable to create account: ${error.message}`)
+      }
+
+      logout()
       this.isSupabaseAdmin = false
-      this.user = register(name, email, password)
+      this.user = data.session ? customerUser(data.user) : null
+      return !data.session
+    },
+    async verifySignUp(email, token) {
+      if (!/^\d{6}$/.test(token)) {
+        throw new Error('Verification code must contain exactly 6 digits.')
+      }
+
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: email.trim(),
+        token,
+        type: 'signup',
+      })
+      if (error) {
+        throw new Error(`Unable to verify email: ${error.message}`)
+      }
+      if (!data.user) {
+        throw new Error('Supabase did not return a user after email verification.')
+      }
+
+      logout()
+      this.isSupabaseAdmin = false
+      this.user = customerUser(data.user)
+    },
+    async resendSignUpCode(email) {
+      const { error } = await supabase.auth.resend({
+        type: 'signup',
+        email: email.trim(),
+      })
+      if (error) {
+        throw new Error(`Unable to resend verification code: ${error.message}`)
+      }
     },
     async signOut() {
       const { error } = await supabase.auth.signOut()

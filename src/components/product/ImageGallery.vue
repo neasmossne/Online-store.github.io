@@ -1,13 +1,14 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { imageUrl } from '../../data/products'
+import { localizeProduct } from '../../i18n'
 const props = defineProps({ product: { type: Object, required: true } })
 const selected = ref(0)
 const photos = computed(() => [props.product.image, props.product.image, props.product.image])
 </script>
 <template>
-  <div class="gallery"><div class="thumbs"><button v-for="(photo, index) in photos" :key="index" :class="{ active: selected === index }" @click="selected = index"><img :src="imageUrl(photo, 240)" :alt="`${product.name} view ${index + 1}`"></button></div><div class="main-image">
-    <img :src="imageUrl(photos[selected], 1100)" :alt="product.name"></div>
+  <div class="gallery"><div class="thumbs"><button v-for="(photo, index) in photos" :key="index" :class="{ active: selected === index }" @click="selected = index"><img :src="imageUrl(photo, 240)" :alt="`${localizeProduct(product, 'name')} ${index + 1}`"></button></div><div class="main-image">
+    <img :src="imageUrl(photos[selected], 1100)" :alt="localizeProduct(product, 'name')"></div>
   </div>
 </template>
 <style scoped>

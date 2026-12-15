@@ -3,6 +3,7 @@ import { Heart, Plus } from 'lucide-vue-next'
 import { imageUrl } from '../../data/products'
 import { useCartStore } from '../../stores/cart'
 import { useWishlistStore } from '../../stores/wishlist'
+import { localizeProduct, t } from '../../i18n'
 const props = defineProps({ product: { type: Object, required: true } })
 const cart = useCartStore()
 const wishlist = useWishlistStore()
@@ -10,12 +11,12 @@ const wishlist = useWishlistStore()
 <template>
   <article class="product-card">
     <div class="product-image">
-      <RouterLink :to="`/product/${product.id}`"><img :src="imageUrl(product.image)" :alt="product.name" loading="lazy"></RouterLink>
-      <span v-if="product.badge" class="badge">{{ product.badge }}</span>
-      <button class="heart" :class="{ active: wishlist.has(product.id) }" :aria-label="wishlist.has(product.id) ? 'Remove from wishlist' : 'Add to wishlist'" @click="wishlist.toggle(product.id)"><Heart :size="17" :fill="wishlist.has(product.id) ? 'currentColor' : 'none'" /></button>
-      <button class="quick-add" @click="cart.add(product)"><Plus :size="15" /> Quick add</button>
+      <RouterLink :to="`/product/${product.id}`"><img :src="imageUrl(product.image)" :alt="localizeProduct(product, 'name')" loading="lazy"></RouterLink>
+      <span v-if="product.badge" class="badge">{{ localizeProduct(product, 'badge') }}</span>
+      <button class="heart" :class="{ active: wishlist.has(product.id) }" :aria-label="wishlist.has(product.id) ? t('product.removeSaved') : t('product.save')" @click="wishlist.toggle(product.id)"><Heart :size="17" :fill="wishlist.has(product.id) ? 'currentColor' : 'none'" /></button>
+      <button class="quick-add" @click="cart.add(product)"><Plus :size="15" /> {{ t('product.quickAdd') }}</button>
     </div>
-    <RouterLink class="product-info" :to="`/product/${product.id}`"><div><h3>{{ product.name }}</h3><span>{{ product.color }}</span></div><div class="price">${{ product.price }}<del v-if="product.compareAt">${{ product.compareAt }}</del></div></RouterLink>
+    <RouterLink class="product-info" :to="`/product/${product.id}`"><div><h3>{{ localizeProduct(product, 'name') }}</h3><span>{{ localizeProduct(product, 'color') }}</span></div><div class="price">${{ product.price }}<del v-if="product.compareAt">${{ product.compareAt }}</del></div></RouterLink>
   </article>
 </template>
 <style scoped>
