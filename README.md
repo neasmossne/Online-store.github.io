@@ -9,6 +9,11 @@ npm install
 npm run dev
 ```
 
+The development server listens on port `3000` and is accessible from other
+devices on the same Wi-Fi network. Find the computer's Wi-Fi IPv4 address
+with `ipconfig`, then open `http://<computer-ip>:3000/Online-store.github.io/`
+on the phone. `localhost:3000` only works on the computer itself.
+
 Create a production build with `npm run build`.
 
 ## Supabase product catalog
@@ -25,7 +30,9 @@ The script uses the service-role secret only in Node.js and updates trusted `app
 
 ## Customer account verification
 
-Customer sign-in and registration use Supabase Auth. Registration requires a valid email address and a password of at least 8 characters, then verifies the email with a 6-digit code. In Supabase, enable email confirmations and update **Authentication → Email Templates → Confirm signup** to include `{{ .Token }}` so the email contains the code expected by the verification form. Existing customers sign in with their email and password.
+Customer sign-in and registration use Supabase Auth. Registration requires a Gmail address and a password of at least 8 characters. Email confirmation is disabled, so a new account can sign in immediately.
+
+In Supabase open **Authentication → Providers → Email** and disable **Confirm email**. Do not enable email-confirmation templates for the customer signup flow.
 
 ## Demo behavior
 

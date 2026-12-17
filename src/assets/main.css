@@ -2,10 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
-:root{font-family:"DM Sans","Noto Sans Khmer","Khmer OS System",sans-serif;color:#25251f;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:"DM Sans","Noto Sans Khmer","Khmer OS System",sans-serif;color:#25251f;background:#e2cfb7;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 body{margin:0;min-width:320px}
-.customer-site{--store-bg:#fff;--store-surface:#fff;--store-soft:#f7f5f0;--store-text:#25251f;--store-muted:#77786e;--store-border:#e8e7e1;min-height:100vh;background:var(--store-bg);color:var(--store-text);font-weight:600}
+.customer-site{--store-bg:#e2cfb7;--store-surface:#fff;--store-soft:#f7f5f0;--store-text:#25251f;--store-muted:#77786e;--store-border:#e8e7e1;min-height:100vh;background:var(--store-bg);color:var(--store-text);font-weight:600}
 .customer-site.theme-dark{--store-bg:#1e1f1b;--store-surface:#292a25;--store-soft:#32332d;--store-text:#f2f1e9;--store-muted:#b8baae;--store-border:#44463d;color-scheme:dark}
 .customer-site.theme-dark .nav-shell{background:var(--store-surface);border-color:var(--store-border)}
 .customer-site.theme-dark .eyebrow,.customer-site.theme-dark .muted,.customer-site.theme-dark .page-heading p,.customer-site.theme-dark .result-count,.customer-site.theme-dark .sort,.customer-site.theme-dark .catalog-message,.customer-site.theme-dark .back,.customer-site.theme-dark .description,.customer-site.theme-dark .label-row a,.customer-site.theme-dark .details-list p,.customer-site.theme-dark .cart-head,.customer-site.theme-dark .item-info span,.customer-site.theme-dark .item-info small,.customer-site.theme-dark .summary>small,.customer-site.theme-dark .summary>p,.customer-site.theme-dark .steps,.customer-site.theme-dark .form-grid label,.customer-site.theme-dark .delivery-option small,.customer-site.theme-dark .mini-item small,.customer-site.theme-dark .order-summary>p,.customer-site.theme-dark .intro,.customer-site.theme-dark .invoice-item small,.customer-site.theme-dark .payment-note,.customer-site.theme-dark .payment-head p,.customer-site.theme-dark .methods small,.customer-site.theme-dark .card-input label,.customer-site.theme-dark .khqr,.customer-site.theme-dark .secure,.customer-site.theme-dark .stage small,.customer-site.theme-dark .remove,.customer-site.theme-dark .remove-mobile,.customer-site.theme-dark .price del{color:var(--store-muted)}

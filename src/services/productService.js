@@ -80,6 +80,37 @@ export async function deleteProduct(id) {
   return data.id
 }
 
+export async function uploadProductImage(file) {
+  if (!file) throw new Error('Please choose a product image.')
+  if (!file.type.startsWith('image/')) throw new Error('Only image files can be uploaded.')
+  if (file.size > 5 * 1024 * 1024) throw new Error('Product images must be smaller than 5 MB.')
+
+  const extension = file.name.split('.').pop()?.toLowerCase() || 'jpg'
+  const safeExtension = /^[a-z0-9]+$/.test(extension) ? extension : 'jpg'
+  const fileName = `${crypto.randomUUID()}.${safeExtension}`
+  const { error } = await supabase.storage
+    .from('product-images')
+    .upload(fileName, file, {
+      cacheControl: '3600',
+      upsert: false,
+      contentType: file.type,
+    })
+
+  if (error) {
+    throw new Error(`Unable to upload product image: ${error.message}`)
+  }
+
+  const { data } = supabase.storage
+    .from('product-images')
+    .getPublicUrl(fileName)
+
+  if (!data?.publicUrl) {
+    throw new Error('Unable to create a public URL for the product image.')
+  }
+
+  return data.publicUrl
+}
+
 function toDatabaseProduct(product) {
   return {
     id: String(product.id),

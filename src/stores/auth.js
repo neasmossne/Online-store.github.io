@@ -90,48 +90,25 @@ export const useAuthStore = defineStore('auth', {
         throw new Error('Password must be at least 8 characters.')
       }
 
+      const normalizedEmail = email.trim().toLowerCase()
+      if (!/^[a-z0-9._%+-]+@gmail\.com$/.test(normalizedEmail)) {
+        throw new Error('Please enter a valid Gmail address.')
+      }
+
       const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
+        email: normalizedEmail,
         password,
       })
       if (error) {
         throw new Error(`Unable to create account: ${error.message}`)
       }
+      if (!data.session) {
+        throw new Error('Email confirmation is still enabled. Disable Confirm email in Supabase Authentication settings.')
+      }
 
       logout()
       this.isSupabaseAdmin = false
       this.user = data.session ? customerUser(data.user) : null
-      return !data.session
-    },
-    async verifySignUp(email, token) {
-      if (!/^\d{6}$/.test(token)) {
-        throw new Error('Verification code must contain exactly 6 digits.')
-      }
-
-      const { data, error } = await supabase.auth.verifyOtp({
-        email: email.trim(),
-        token,
-        type: 'signup',
-      })
-      if (error) {
-        throw new Error(`Unable to verify email: ${error.message}`)
-      }
-      if (!data.user) {
-        throw new Error('Supabase did not return a user after email verification.')
-      }
-
-      logout()
-      this.isSupabaseAdmin = false
-      this.user = customerUser(data.user)
-    },
-    async resendSignUpCode(email) {
-      const { error } = await supabase.auth.resend({
-        type: 'signup',
-        email: email.trim(),
-      })
-      if (error) {
-        throw new Error(`Unable to resend verification code: ${error.message}`)
-      }
     },
     async signOut() {
       const { error } = await supabase.auth.signOut()
