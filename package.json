@@ -1,0 +1,8 @@
+{
+  "scripts": {
+    "dev": "npm --prefix Online-store.github.io run dev"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}
