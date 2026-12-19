@@ -17,9 +17,9 @@ function chooseCategory(category) { update('category', props.modelValue.category
   </aside>
 </template>
 <style scoped>
-.filter-head{display:flex;justify-content:space-between;align-items:center;padding:0 0 14px}.filter-head button{background:none;border:0;text-decoration:underline;font-size:10px;color:#777}.filters section{border-top:1px solid #e8e7e1;padding:15px 0}
-.filter-title{background:none;border:0;display:flex;justify-content:space-between;width:100%;padding:0;font-size:12px;font-weight:600}.filter-title span{font-size:15px;font-weight:400}
-.filter-options{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:15px 0 0}.filter-options button{background:none;border:0;padding:0;color:#73746c;font-size:12px}.filter-options button.selected,.sizes button.selected{color:#25251f;font-weight:700;text-decoration:underline}
-.filter-options input{width:100%;accent-color:#5e6650}.filter-options label{font-size:11px;color:#777}.sizes{display:flex;gap:7px;padding-top:14px}.sizes button{background:white;border:1px solid #deded8;min-width:35px;height:34px;font-size:11px}
+.filter-head{display:flex;justify-content:space-between;align-items:center;padding:0 0 14px}.filter-head .eyebrow{font-size:12px}.filter-head button{background:none;border:0;text-decoration:underline;font-size:13px;color:#777}.filters section{border-top:1px solid #e8e7e1;padding:17px 0}
+.filter-title{background:none;border:0;display:flex;justify-content:space-between;width:100%;padding:0;font-size:16px;font-weight:700}.filter-title span{font-size:18px;font-weight:400}
+.filter-options{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:17px 0 0}.filter-options button{background:none;border:0;padding:0;color:#73746c;font-size:15px}.filter-options button.selected,.sizes button.selected{color:#25251f;font-weight:700;text-decoration:underline}
+.filter-options input{width:100%;accent-color:#5e6650}.filter-options label{font-size:14px;color:#777}.sizes{display:flex;gap:7px;padding-top:14px}.sizes button{background:white;border:1px solid #deded8;min-width:40px;height:38px;font-size:14px}
 .swatches{display:grid;grid-template-columns:1fr 1fr}
 </style>

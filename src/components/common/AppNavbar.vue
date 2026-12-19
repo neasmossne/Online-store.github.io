@@ -48,7 +48,7 @@ const menuOpen = ref(false)
 .nav-shell{background:var(--store-surface,#fff);border-bottom:1px solid var(--store-border,#eeede8);position:relative;z-index:5}
 .nav-row{height:78px;display:flex;align-items:center;justify-content:space-between}
 .wordmark{font:600 30px "Playfair Display",serif;letter-spacing:-1.5px}.wordmark span{color:#c1775c}
-.desktop-links{display:flex;gap:34px;margin-left:66px}.desktop-links a,.mobile-links a{font-size:12px;color:var(--store-muted,#53544e)}
+.desktop-links{display:flex;gap:38px;margin-left:66px}.desktop-links a{font-size:15px;color:var(--store-muted,#53544e)}.mobile-links a{font-size:15px;color:var(--store-muted,#53544e)}
 .desktop-links a:hover,.router-link-active{color:#5e6650}
 .nav-actions{display:flex;align-items:center;gap:3px}.nav-actions .icon-button{position:relative}
 .nav-count{position:absolute;top:3px;right:2px;display:grid;place-items:center;min-width:15px;height:15px;border-radius:20px;background:#c1775c;color:white;font-size:9px}
