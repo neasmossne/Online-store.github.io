@@ -27,14 +27,12 @@ async function submit() {
     </header>
     <section class="login-layout">
       <div class="login-intro">
-        <span class="eyebrow">Your store, thoughtfully managed</span>
         <h1 class="serif">Make every<br>detail count.</h1>
         <p>Sign in to care for your collection, keep products up to date, and make the store your own.</p>
         <div class="intro-note"><span></span> A secure space for your store</div>
       </div>
       <form class="login-card" @submit.prevent="submit">
         <div class="lock-mark"><LockKeyhole :size="19" /></div>
-        <span class="eyebrow">Studio dashboard</span>
         <h2 class="serif">Welcome back.</h2>
         <p class="form-intro">Enter your administrator account details to continue.</p>
         <label for="admin-email">Email address<input id="admin-email" v-model="form.email" class="field" type="email" required autocomplete="username" placeholder="you@example.com"></label>
@@ -51,7 +49,7 @@ async function submit() {
   </main>
 </template>
 <style scoped>
-.login-page{min-height:100vh;padding:28px clamp(22px,6vw,88px);display:flex;flex-direction:column;background:radial-gradient(ellipse at 18% 50%,#e8e7dd 0,transparent 36%),#f5f4ef;color:#25251f}
+.login-page{min-height:100vh;padding:28px clamp(22px,6vw,88px);display:flex;flex-direction:column;background:#f7f7f5;color:#25251f}
 .login-header,.login-footer{width:min(1240px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between}
 .wordmark{font:600 27px "Playfair Display",serif;letter-spacing:-1px}.wordmark span{color:#c1775c}
 .access-badge{display:flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid #deddd5;border-radius:30px;color:#62635b;font-size:10px;letter-spacing:.08em;text-transform:uppercase}

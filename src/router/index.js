@@ -13,6 +13,7 @@ import MyOrdersView from '../views/customer/MyOrdersView.vue'
 import OrderTrackingView from '../views/customer/OrderTrackingView.vue'
 import AccountView from '../views/customer/AccountView.vue'
 import WishlistView from '../views/customer/WishlistView.vue'
+import HelpView from '../views/customer/HelpView.vue'
 import AdminLoginView from '../views/admin/AdminLoginView.vue'
 import DashboardView from '../views/admin/DashboardView.vue'
 import ProductManageView from '../views/admin/ProductManageView.vue'
@@ -31,13 +32,14 @@ const router = createRouter({
       { path: 'shop', component: ShopView },
       { path: 'product/:id', component: ProductDetailView },
       { path: 'cart', component: CartView },
-      { path: 'checkout', component: CheckoutView },
-      { path: 'payment', component: PaymentView },
+      { path: 'checkout', component: CheckoutView, meta: { requiresCustomer: true } },
+      { path: 'payment', component: PaymentView, meta: { requiresCustomer: true } },
       { path: 'order-confirmation/:id', component: OrderConfirmationView },
       { path: 'my-orders', component: MyOrdersView },
       { path: 'track/:id', component: OrderTrackingView },
       { path: 'account', component: AccountView },
       { path: 'wishlist', component: WishlistView },
+      { path: 'help', component: HelpView },
     ] },
     { path: '/admin/login', component: AdminLoginView },
     { path: '/admin', component: AdminLayout, meta: { admin: true }, children: [
@@ -54,8 +56,12 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to) => {
+  const auth = useAuthStore()
   if (to.matched.some((record) => record.meta.admin) && !await useAuthStore().ensureAdminSession()) {
     return '/admin/login'
+  }
+  if (to.matched.some((record) => record.meta.requiresCustomer) && !await auth.ensureCustomerSession()) {
+    return { path: '/account', query: { redirect: to.fullPath } }
   }
 })
 

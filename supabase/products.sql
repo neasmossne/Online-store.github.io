@@ -12,6 +12,11 @@ create table if not exists public.products (
   description text not null default ''
 );
 
+-- Add sale fields when linking an existing products table
+ALTER TABLE public.products
+    ADD COLUMN IF NOT EXISTS compare_at DECIMAL(10,2) DEFAULT NULL,
+    ADD COLUMN IF NOT EXISTS is_on_sale BOOLEAN NOT NULL DEFAULT FALSE;
+
 alter table public.products
   add column if not exists compare_at numeric(10, 2),
   add column if not exists color text not null default '',

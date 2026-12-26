@@ -36,6 +36,9 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL || 'https://pmvzxjnqiiefowgsmefr.supabase.co' }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY || 'sb_publishable_aHIFKJvlGSQhUX0E6dusOQ_muVj05hF' }}
+          VITE_BAKONG_ACCOUNT_ID: ${{ vars.VITE_BAKONG_ACCOUNT_ID || 'abaakhppxxx@abaa' }}
+          VITE_BAKONG_CURRENCY: ${{ vars.VITE_BAKONG_CURRENCY || 'USD' }}
+          VITE_BAKONG_ACCOUNT_INFORMATION: ${{ vars.VITE_BAKONG_ACCOUNT_INFORMATION || '011600583' }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

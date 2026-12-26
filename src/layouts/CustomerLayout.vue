@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import AppNavbar from '../components/common/AppNavbar.vue'
+import AppFooter from '../components/common/AppFooter.vue'
 import { locale } from '../i18n'
 import { useAuthStore } from '../stores/auth'
 const auth = useAuthStore()
@@ -11,4 +12,4 @@ function toggleTheme() {
   localStorage.setItem('online-store-theme', isDark.value ? 'dark' : 'light')
 }
 </script>
-<template><div class="customer-site" :class="{ 'theme-dark': isDark }" :lang="locale"><AppNavbar :is-dark="isDark" @toggle-theme="toggleTheme" /><main><RouterView /></main></div></template>
+<template><div class="customer-site" :class="{ 'theme-dark': isDark }" :lang="locale"><AppNavbar :is-dark="isDark" @toggle-theme="toggleTheme" /><main><RouterView /></main><AppFooter /></div></template>

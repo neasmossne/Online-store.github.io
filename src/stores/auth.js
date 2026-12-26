@@ -18,7 +18,24 @@ export const useAuthStore = defineStore('auth', {
     isLoggedIn: (state) => Boolean(state.user),
   },
   actions: {
+    async ensureCustomerSession() {
+      if (!supabase) return false
+      const { data, error } = await supabase.auth.getSession()
+      if (error) return false
+
+      const user = data.session?.user
+      if (!user || user.app_metadata?.role === 'admin') {
+        if (this.user?.role !== 'admin') this.user = null
+        this.isSupabaseAdmin = false
+        return false
+      }
+
+      this.isSupabaseAdmin = false
+      this.user = customerUser(user)
+      return true
+    },
     async ensureAdminSession() {
+      if (!supabase) return false
       const { data, error } = await supabase.auth.getSession()
       if (error) {
         throw new Error(`Unable to verify the admin session: ${error.message}`)
@@ -40,6 +57,7 @@ export const useAuthStore = defineStore('auth', {
       return this.isSupabaseAdmin
     },
     async signInAdmin(email, password) {
+      if (!supabase) throw new Error('Admin sign-in requires Supabase environment variables.')
       const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) {
         throw new Error(`Unable to sign in: ${error.message}`)
@@ -63,6 +81,7 @@ export const useAuthStore = defineStore('auth', {
       }
     },
     async signIn(email, password) {
+      if (!supabase) throw new Error('Customer sign-in requires Supabase environment variables.')
       const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
@@ -85,7 +104,11 @@ export const useAuthStore = defineStore('auth', {
       this.isSupabaseAdmin = false
       this.user = customerUser(data.user)
     },
-    async signUp(email, password) {
+    async signUp(fullName, email, password) {
+      if (!supabase) throw new Error('Account creation requires Supabase environment variables.')
+      if (fullName.trim().length < 2) {
+        throw new Error('Please enter your full name.')
+      }
       if (password.length < 8) {
         throw new Error('Password must be at least 8 characters.')
       }
@@ -98,6 +121,9 @@ export const useAuthStore = defineStore('auth', {
       const { data, error } = await supabase.auth.signUp({
         email: normalizedEmail,
         password,
+        options: {
+          data: { name: fullName.trim() },
+        },
       })
       if (error) {
         throw new Error(`Unable to create account: ${error.message}`)
@@ -111,6 +137,12 @@ export const useAuthStore = defineStore('auth', {
       this.user = data.session ? customerUser(data.user) : null
     },
     async signOut() {
+      if (!supabase) {
+        logout()
+        this.user = null
+        this.isSupabaseAdmin = false
+        return
+      }
       const { error } = await supabase.auth.signOut()
       if (error) {
         throw new Error(`Unable to sign out: ${error.message}`)

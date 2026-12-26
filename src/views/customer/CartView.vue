@@ -3,8 +3,9 @@ import { ArrowLeft, ArrowRight, Trash2 } from 'lucide-vue-next'
 import { useCartStore } from '../../stores/cart'
 import { imageUrl } from '../../data/products'
 import { localizeProduct, t } from '../../i18n'
+import { getDeliveryFees, isFreeStandardDelivery } from '../../services/deliveryService'
 const cart = useCartStore()
-const delivery = 8
+const delivery = getDeliveryFees().standard
 const format = (amount) => `$${amount.toFixed(2)}`
 function cancelAll() {
   if (window.confirm(t('cart.confirmClear'))) cart.clear()
@@ -13,7 +14,7 @@ function cancelAll() {
 <template>
   <div class="container cart-page"><header class="page-heading"><span class="eyebrow">{{ t('cart.selection') }}</span><h1 class="serif">{{ t('cart.yourBag') }}<span v-if="cart.count"> ({{ cart.count }})</span></h1></header>
     <div v-if="cart.items.length" class="cart-grid"><section class="cart-items"><div class="cart-heading-row"><div class="cart-head"><span>{{ t('cart.product') }}</span><span>{{ t('cart.quantity') }}</span><span>{{ t('cart.total') }}</span></div><button type="button" class="clear-bag" @click="cancelAll">{{ t('cart.cancelAll') }}</button></div><article v-for="item in cart.items" :key="`${item.id}-${item.size}`" class="cart-item"><RouterLink :to="`/product/${item.id}`" class="item-image"><img :src="imageUrl(item.image, 300)" :alt="localizeProduct(item, 'name')"></RouterLink><div class="item-info"><RouterLink :to="`/product/${item.id}`"><strong>{{ localizeProduct(item, 'name') }}</strong></RouterLink><span>{{ localizeProduct(item, 'color') }} · {{ item.size }}</span><small>{{ format(item.price) }}</small><button class="remove-mobile" @click="cart.remove(item.id, item.size)">{{ t('cart.cancelProduct') }}</button></div><div class="qty-control"><button @click="cart.setQuantity(item.id, item.size, item.quantity - 1)">−</button><span>{{ item.quantity }}</span><button @click="cart.setQuantity(item.id, item.size, item.quantity + 1)">+</button></div><strong class="line-total">{{ format(item.price * item.quantity) }}</strong><button class="remove" :aria-label="t('cart.cancelProduct')" :title="t('cart.cancelProduct')" @click="cart.remove(item.id, item.size)"><Trash2 :size="15" /><span>{{ t('cart.cancel') }}</span></button></article><RouterLink to="/shop" class="back"><ArrowLeft :size="14" /> {{ t('cart.continueShopping') }}</RouterLink></section>
-    <aside class="summary"><h2 class="serif">{{ t('cart.orderSummary') }}</h2><div><span>{{ t('cart.subtotal') }}</span><span>{{ format(cart.subtotal) }}</span></div><div><span>{{ t('cart.delivery') }}</span><span>{{ cart.subtotal >= 100 ? t('cart.complimentary') : format(delivery) }}</span></div><small>{{ t('cart.taxes') }}</small><div class="total"><strong>{{ t('cart.total') }}</strong><strong>{{ format(cart.subtotal + (cart.subtotal >= 100 ? 0 : delivery)) }}</strong></div><RouterLink to="/checkout" class="btn checkout">{{ t('cart.checkout') }} <ArrowRight :size="15" /></RouterLink><p>{{ t('cart.secure') }}</p></aside></div>
+    <aside class="summary"><h2 class="serif">{{ t('cart.orderSummary') }}</h2><div><span>{{ t('cart.subtotal') }}</span><span>{{ format(cart.subtotal) }}</span></div><div><span>{{ t('cart.delivery') }}</span><span>{{ isFreeStandardDelivery(cart.count) ? t('cart.complimentary') : format(delivery) }}</span></div><small>{{ t('cart.taxes') }}</small><div class="total"><strong>{{ t('cart.total') }}</strong><strong>{{ format(cart.subtotal + (isFreeStandardDelivery(cart.count) ? 0 : delivery)) }}</strong></div><RouterLink to="/checkout" class="btn checkout">{{ t('cart.checkout') }} <ArrowRight :size="15" /></RouterLink><p>{{ t('cart.secure') }}</p></aside></div>
     <div v-else class="empty-state"><span class="eyebrow">{{ t('cart.emptyEyebrow') }}</span><h2>{{ t('cart.emptyTitle') }}</h2><p class="muted">{{ t('cart.emptyText') }}</p><RouterLink to="/shop" class="btn">{{ t('cart.explore') }}</RouterLink></div>
   </div>
 </template>

@@ -11,13 +11,14 @@ const cart = useCartStore()
 const wishlist = useWishlistStore()
 const auth = useAuthStore()
 const menuOpen = ref(false)
+const fashionMark = `${import.meta.env.BASE_URL}store-bag.png`
 </script>
 
 <template>
   <header class="nav-shell">
     <div class="container nav-row">
       <button class="icon-button mobile-menu" :aria-label="t('nav.menu')" @click="menuOpen = !menuOpen"><Menu v-if="!menuOpen" :size="20" /><X v-else :size="20" /></button>
-      <RouterLink to="/" class="wordmark">Online-Store<span>.</span></RouterLink>
+      <RouterLink to="/" class="wordmark"><img :src="fashionMark" alt="" class="brand-mark"><span class="brand-name">Online-Store</span><span>.</span></RouterLink>
       <nav class="desktop-links">
         <RouterLink to="/shop">{{ t('nav.shopAll') }}</RouterLink>
         <RouterLink to="/shop?category=Clothing">{{ t('nav.clothing') }}</RouterLink>
@@ -47,7 +48,7 @@ const menuOpen = ref(false)
 .announcement{height:31px;background:#5e6650;color:#fff;text-align:center;padding:8px 12px;font-size:10px;letter-spacing:.07em}
 .nav-shell{background:var(--store-surface,#fff);border-bottom:1px solid var(--store-border,#eeede8);position:relative;z-index:5}
 .nav-row{height:78px;display:flex;align-items:center;justify-content:space-between}
-.wordmark{font:600 30px "Playfair Display",serif;letter-spacing:-1.5px}.wordmark span{color:#c1775c}
+.wordmark{display:flex;align-items:center;font:600 30px "Playfair Display",serif;letter-spacing:-1.5px;color:#25251f}.brand-mark{width:48px;height:48px;margin-right:9px;object-fit:contain}.brand-name{color:#a51d43}.wordmark>span:last-child{color:#a51d43}
 .desktop-links{display:flex;gap:38px;margin-left:66px}.desktop-links a{font-size:15px;color:var(--store-muted,#53544e)}.mobile-links a{font-size:15px;color:var(--store-muted,#53544e)}
 .desktop-links a:hover,.router-link-active{color:#5e6650}
 .nav-actions{display:flex;align-items:center;gap:3px}.nav-actions .icon-button{position:relative}

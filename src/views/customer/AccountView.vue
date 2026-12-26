@@ -1,17 +1,21 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { Copy, Eye, EyeOff } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth'
 import { t } from '../../i18n'
 const auth = useAuthStore()
+const route = useRoute()
+const router = useRouter()
 const mode = ref('login')
 const error = ref('')
 const success = ref('')
 const submitting = ref(false)
 const passwordVisible = ref(false)
 const passwordCopied = ref(false)
-const form = reactive({ email: '', password: '' })
+const form = reactive({ fullName: '', email: '', password: '' })
 function localizeError(issue) {
+  if (issue.message === 'Please enter your full name.') return 'account.fullNameRequired'
   if (issue.message === 'Password must be at least 8 characters.') return 'account.passwordTooShort'
   if (issue.message === 'Please enter a valid Gmail address.') return 'account.validGmail'
   return issue.message
@@ -26,6 +30,12 @@ function toggleMode() {
   passwordVisible.value = false
   passwordCopied.value = false
 }
+onMounted(async () => {
+  await auth.ensureCustomerSession()
+  if (auth.isLoggedIn && typeof route.query.redirect === 'string') {
+    await router.replace(route.query.redirect)
+  }
+})
 async function copyPassword() {
   if (!form.password) return
   try {
@@ -49,9 +59,11 @@ async function submit() {
       await auth.signIn(form.email, form.password)
       success.value = t('account.signedIn')
     } else {
-      await auth.signUp(form.email, form.password)
+      await auth.signUp(form.fullName, form.email, form.password)
       success.value = t('account.signedIn')
     }
+    const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
+    if (redirect) await router.replace(redirect)
   } catch (issue) { error.value = localizeError(issue) }
   finally { submitting.value = false }
 }
@@ -69,10 +81,10 @@ async function signOut() {
       <p v-if="error" class="message error">{{ errorText(error) }}</p><div class="account-actions"><RouterLink to="/" class="btn">{{ t('account.shopNow') }}</RouterLink><button class="btn btn-outline" @click="signOut">{{ t('account.signOut') }}</button></div>
     </div>
     <div v-else class="auth-card">
-      <span class="eyebrow">{{ t('account.place') }}</span>
       <h1 class="serif">{{ mode === 'login' ? t('account.welcome') : t('account.makeHome') }}</h1>
-      <p class="muted">{{ mode === 'login' ? t('account.signinIntro') : t('account.createIntro') }}</p>
+      <p v-if="mode === 'login'" class="muted">{{ t('account.signinIntro') }}</p>
       <form @submit.prevent="submit">
+        <label v-if="mode === 'register'">{{ t('account.fullName') }}<input v-model.trim="form.fullName" type="text" class="field" required minlength="2" autocomplete="name"></label>
         <label>{{ t('account.email') }}<input v-model.trim="form.email" type="email" class="field" required autocomplete="email"></label>
         <label>
           {{ t('account.password') }}
