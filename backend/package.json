@@ -1,0 +1,13 @@
+{
+  "name": "fashion-store-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "set-admin-role": "node src/scripts/set-admin-role.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "dotenv": "^16.4.7"
+  }
+}

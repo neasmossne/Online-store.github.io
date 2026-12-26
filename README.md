@@ -9,16 +9,23 @@ npm install
 npm run dev
 ```
 
+The project is organized as a three-part workspace:
+
+- `frontend/` - Vue 3 storefront and admin interface
+- `backend/` - Node.js administration utilities
+- `database/` - Supabase SQL schema and seed scripts
+
 The development server listens on port `3000` and is accessible from other
 devices on the same Wi-Fi network. Find the computer's Wi-Fi IPv4 address
 with `ipconfig`, then open `http://<computer-ip>:3000/Online-store.github.io/`
 on the phone. `localhost:3000` only works on the computer itself.
 
 Create a production build with `npm run build`.
+To expose the server to the local network, run `npm run dev:host`.
 
 ## Supabase product catalog
 
-Copy `.env.example` to `.env`. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the frontend. Then run `supabase/products.sql` in the Supabase SQL Editor. It creates the catalog table if needed, adds missing catalog columns, seeds the eight demo products without overwriting existing product IDs, enables RLS, permits public reads, and permits writes only for authenticated users whose `app_metadata.role` is `admin`. The catalog columns are `id`, `name`, `category`, `price`, `compare_at`, `color`, `sizes` (text array), `stock`, `badge`, `image`, and `description`.
+Copy `frontend/.env.example` to `frontend/.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. Copy `backend/.env.example` to `backend/.env` and set backend secrets there. Then run `database/migrations/001_products.sql` in the Supabase SQL Editor. It creates the catalog table if needed, adds missing catalog columns, seeds the eight demo products without overwriting existing product IDs, enables RLS, permits public reads, and permits writes only for authenticated users whose `app_metadata.role` is `admin`. The catalog columns are `id`, `name`, `category`, `price`, `compare_at`, `color`, `sizes` (text array), `stock`, `badge`, `image`, and `description`.
 
 Create the admin account under Supabase **Authentication → Users**. Set `SUPABASE_SERVICE_ROLE_KEY` in `.env` using the secret service-role key from Supabase; do not prefix it with `VITE_` or expose it in frontend code. `.env` is ignored by Git. From this project directory, assign the admin role with:
 
