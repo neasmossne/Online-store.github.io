@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { Boxes, ChartNoAxesCombined, CirclePercent, ClipboardList, LayoutDashboard, LogOut, MapPinned, Users } from 'lucide-vue-next'
+import { Boxes, ChartNoAxesCombined, ClipboardList, LayoutDashboard, LogOut, MapPinned, Users } from 'lucide-vue-next'
 import { useAuthStore } from '../../stores/auth'
 const auth = useAuthStore()
 const links = [
@@ -9,7 +9,6 @@ const links = [
   { to: '/admin/products', label: 'Products', icon: Boxes },
   { to: '/admin/orders', label: 'Orders', icon: ClipboardList },
   { to: '/admin/customers', label: 'Customers', icon: Users },
-  { to: '/admin/promotions', label: 'Promotions', icon: CirclePercent },
   { to: '/admin/delivery', label: 'Delivery', icon: MapPinned },
   { to: '/admin/reports', label: 'Reports', icon: ChartNoAxesCombined },
 ]
