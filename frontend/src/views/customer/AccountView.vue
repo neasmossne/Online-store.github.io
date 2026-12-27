@@ -12,11 +12,13 @@ const error = ref('')
 const success = ref('')
 const submitting = ref(false)
 const passwordVisible = ref(false)
+const confirmPasswordVisible = ref(false)
 const passwordCopied = ref(false)
-const form = reactive({ fullName: '', email: '', password: '' })
+const form = reactive({ fullName: '', email: '', password: '', confirmPassword: '' })
 function localizeError(issue) {
   if (issue.message === 'Please enter your full name.') return 'account.fullNameRequired'
   if (issue.message === 'Password must be at least 8 characters.') return 'account.passwordTooShort'
+  if (issue.message === 'Passwords do not match.') return 'account.passwordsDoNotMatch'
   if (issue.message === 'Please enter a valid Gmail address.') return 'account.validGmail'
   return issue.message
 }
@@ -28,7 +30,9 @@ function toggleMode() {
   error.value = ''
   success.value = ''
   passwordVisible.value = false
+  confirmPasswordVisible.value = false
   passwordCopied.value = false
+  form.confirmPassword = ''
 }
 onMounted(async () => {
   await auth.ensureCustomerSession()
@@ -59,7 +63,7 @@ async function submit() {
       await auth.signIn(form.email, form.password)
       success.value = t('account.signedIn')
     } else {
-      await auth.signUp(form.fullName, form.email, form.password)
+      await auth.signUp(form.fullName, form.email, form.password, form.confirmPassword)
       success.value = t('account.signedIn')
     }
     const redirect = typeof route.query.redirect === 'string' ? route.query.redirect : ''
@@ -101,6 +105,17 @@ async function signOut() {
         </label>
         <small v-if="passwordCopied" class="copied-note">{{ t('account.passwordCopied') }}</small>
         <small v-if="mode === 'register'" class="password-note">{{ t('account.passwordMinimum') }}</small>
+        <label v-if="mode === 'register'">
+          {{ t('account.confirmPassword') }}
+          <div class="password-field confirm-password-field">
+            <input v-model="form.confirmPassword" :type="confirmPasswordVisible ? 'text' : 'password'" class="field" required minlength="8" autocomplete="new-password">
+            <button type="button" class="password-action" :aria-label="confirmPasswordVisible ? t('account.hidePassword') : t('account.showPassword')" :title="confirmPasswordVisible ? t('account.hidePassword') : t('account.showPassword')" @click="confirmPasswordVisible = !confirmPasswordVisible">
+              <EyeOff v-if="confirmPasswordVisible" :size="18" />
+              <Eye v-else :size="18" />
+            </button>
+          </div>
+        </label>
+        <small v-if="mode === 'register' && form.confirmPassword && form.confirmPassword !== form.password" class="message error">{{ t('account.passwordsDoNotMatch') }}</small>
         <p v-if="error" class="message error">{{ errorText(error) }}</p><p v-if="success" class="message">{{ success }}</p>
         <button class="btn" :disabled="submitting">{{ submitting ? t('account.pleaseWait') : mode === 'login' ? t('account.signIn') : t('account.create') }}</button>
       </form>
@@ -109,5 +124,5 @@ async function signOut() {
   </div>
 </template>
 <style scoped>
-.account-page{padding:68px 18px 90px;display:grid;place-items:center}.auth-card,.welcome{width:min(440px,100%);background:#f7f5f0;padding:38px}.auth-card h1,.welcome h1{font-size:37px;font-weight:500;margin:10px 0}.auth-card>p,.welcome>p{font-size:11px}.auth-card form{margin-top:24px}.auth-card label{display:block;font-size:10px;color:#777;margin:16px 0}.auth-card input{margin-top:7px}.auth-card .btn{width:100%;margin-top:8px}.password-note,.copied-note{display:block;margin-top:-9px;color:#777;font-size:10px}.password-field{position:relative}.password-field input{padding-right:78px}.password-action{position:absolute;right:42px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#777;display:grid;place-items:center}.password-action.copy-action{right:8px}.password-action:disabled{opacity:.35}.switch{text-align:center;margin:20px 0 0!important}.switch button{border:0;background:none;text-decoration:underline;font-size:11px;color:inherit}.message{font-size:11px;color:#5e6650}.error{color:#a34835}.account-links{margin:28px 0}.account-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #deddd6;font-size:12px}.account-actions{display:flex;gap:10px}.account-actions .btn{flex:1;font-size:10px}.welcome .btn{font-size:10px}
+.account-page{padding:68px 18px 90px;display:grid;place-items:center}.auth-card,.welcome{width:min(440px,100%);background:#f7f5f0;padding:38px}.auth-card h1,.welcome h1{font-size:37px;font-weight:500;margin:10px 0}.auth-card>p,.welcome>p{font-size:11px}.auth-card form{margin-top:24px}.auth-card label{display:block;font-size:10px;color:#777;margin:16px 0}.auth-card input{margin-top:7px}.auth-card .btn{width:100%;margin-top:8px}.password-note,.copied-note{display:block;margin-top:-9px;color:#777;font-size:10px}.password-field{position:relative}.password-field input{padding-right:78px}.confirm-password-field input{padding-right:42px}.confirm-password-field .password-action{right:8px}.password-action{position:absolute;right:42px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#777;display:grid;place-items:center}.password-action.copy-action{right:8px}.password-action:disabled{opacity:.35}.switch{text-align:center;margin:20px 0 0!important}.switch button{border:0;background:none;text-decoration:underline;font-size:11px;color:inherit}.message{font-size:11px;color:#5e6650}.error{color:#a34835}.account-links{margin:28px 0}.account-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #deddd6;font-size:12px}.account-actions{display:flex;gap:10px}.account-actions .btn{flex:1;font-size:10px}.welcome .btn{font-size:10px}
 </style>

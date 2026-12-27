@@ -104,13 +104,16 @@ export const useAuthStore = defineStore('auth', {
       this.isSupabaseAdmin = false
       this.user = customerUser(data.user)
     },
-    async signUp(fullName, email, password) {
+    async signUp(fullName, email, password, confirmPassword) {
       if (!supabase) throw new Error('Account creation requires Supabase environment variables.')
       if (fullName.trim().length < 2) {
         throw new Error('Please enter your full name.')
       }
       if (password.length < 8) {
         throw new Error('Password must be at least 8 characters.')
+      }
+      if (password !== confirmPassword) {
+        throw new Error('Passwords do not match.')
       }
 
       const normalizedEmail = email.trim().toLowerCase()
