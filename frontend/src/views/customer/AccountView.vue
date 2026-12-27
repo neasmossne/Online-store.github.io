@@ -15,9 +15,6 @@ const passwordVisible = ref(false)
 const confirmPasswordVisible = ref(false)
 const passwordCopied = ref(false)
 const form = reactive({ fullName: '', email: '', password: '', confirmPassword: '' })
-const profile = reactive({ fullName: '', email: '', phone: '', address: '' })
-const profileSaving = ref(false)
-const profileSuccess = ref('')
 function localizeError(issue) {
   if (issue.message === 'Please enter your full name.') return 'account.fullNameRequired'
   if (issue.message === 'Password must be at least 8 characters.') return 'account.passwordTooShort'
@@ -39,13 +36,6 @@ function toggleMode() {
 }
 onMounted(async () => {
   await auth.ensureCustomerSession()
-  if (auth.isLoggedIn) {
-    const savedProfile = JSON.parse(localStorage.getItem('fashion-profile') || '{}')
-    profile.fullName = auth.user.name || savedProfile.fullName || ''
-    profile.email = auth.user.email || savedProfile.email || ''
-    profile.phone = auth.user.phone || savedProfile.phone || ''
-    profile.address = auth.user.address || savedProfile.address || ''
-  }
   if (auth.isLoggedIn && typeof route.query.redirect === 'string') {
     await router.replace(route.query.redirect)
   }
@@ -86,45 +76,13 @@ async function signOut() {
   try { await auth.signOut() }
   catch (issue) { error.value = localizeError(issue) }
 }
-async function saveProfile() {
-  error.value = ''
-  profileSuccess.value = ''
-  profileSaving.value = true
-  try {
-    await auth.updateCustomerProfile(profile.fullName, profile.phone, profile.address)
-    localStorage.setItem('fashion-profile', JSON.stringify({
-      fullName: profile.fullName.trim(),
-      email: profile.email,
-      phone: profile.phone.trim(),
-      address: profile.address.trim(),
-    }))
-    profile.fullName = auth.user.name
-    profileSuccess.value = t('account.profileUpdated')
-  } catch (issue) {
-    error.value = localizeError(issue)
-  } finally {
-    profileSaving.value = false
-  }
-}
 </script>
 <template>
   <div class="container account-page">
     <div v-if="auth.isLoggedIn" class="welcome">
-      <span class="eyebrow">{{ t('account.eyebrow') }}</span>
-      <h1 class="serif">{{ t('account.hello', { name: auth.user.name }) }}</h1>
-      <p class="muted">{{ t('account.glad') }}</p>
-      <form class="profile-form" @submit.prevent="saveProfile">
-        <h2 class="serif">{{ t('account.profileTitle') }}</h2>
-        <label>{{ t('account.fullName') }}<input v-model.trim="profile.fullName" type="text" class="field" required minlength="2" autocomplete="name"></label>
-        <label>{{ t('account.email') }}<input v-model="profile.email" type="email" class="field" readonly autocomplete="email"></label>
-        <label>{{ t('account.phone') }}<input v-model.trim="profile.phone" type="tel" class="field" autocomplete="tel"></label>
-        <label>{{ t('account.address') }}<textarea v-model.trim="profile.address" class="field profile-address" rows="3" autocomplete="street-address"></textarea></label>
-        <p v-if="error" class="message error">{{ errorText(error) }}</p>
-        <p v-if="profileSuccess" class="message">{{ profileSuccess }}</p>
-        <button class="btn profile-save" :disabled="profileSaving">{{ profileSaving ? t('account.pleaseWait') : t('account.saveProfile') }}</button>
-      </form>
+      <span class="eyebrow">{{ t('account.eyebrow') }}</span><h1 class="serif">{{ t('account.hello', { name: auth.user.name }) }}</h1><p class="muted">{{ t('account.glad') }}</p>
       <div class="account-links"><RouterLink to="/my-orders">{{ t('account.orders') }} <span>→</span></RouterLink><RouterLink to="/wishlist">{{ t('account.saved') }} <span>→</span></RouterLink></div>
-      <div class="account-actions"><RouterLink to="/" class="btn">{{ t('account.shopNow') }}</RouterLink><button class="btn btn-outline" @click="signOut">{{ t('account.signOut') }}</button></div>
+      <p v-if="error" class="message error">{{ errorText(error) }}</p><div class="account-actions"><RouterLink to="/" class="btn">{{ t('account.shopNow') }}</RouterLink><button class="btn btn-outline" @click="signOut">{{ t('account.signOut') }}</button></div>
     </div>
     <div v-else class="auth-card">
       <h1 class="serif">{{ mode === 'login' ? t('account.welcome') : t('account.makeHome') }}</h1>
@@ -166,5 +124,5 @@ async function saveProfile() {
   </div>
 </template>
 <style scoped>
-.account-page{padding:68px 18px 90px;display:grid;place-items:center}.auth-card,.welcome{width:min(440px,100%);background:#f7f5f0;padding:38px}.auth-card h1,.welcome h1{font-size:37px;font-weight:500;margin:10px 0}.auth-card>p,.welcome>p{font-size:11px}.auth-card form{margin-top:24px}.auth-card label,.profile-form label{display:block;font-size:10px;color:#777;margin:16px 0}.auth-card input,.profile-form input,.profile-form textarea{margin-top:7px}.auth-card .btn{width:100%;margin-top:8px}.password-note,.copied-note{display:block;margin-top:-9px;color:#777;font-size:10px}.password-field{position:relative}.password-field input{padding-right:78px}.confirm-password-field input{padding-right:42px}.confirm-password-field .password-action{right:8px}.password-action{position:absolute;right:42px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#777;display:grid;place-items:center}.password-action.copy-action{right:8px}.password-action:disabled{opacity:.35}.switch{text-align:center;margin:20px 0 0!important}.switch button{border:0;background:none;text-decoration:underline;font-size:11px;color:inherit}.message{font-size:11px;color:#5e6650}.error{color:#a34835}.profile-form{margin:24px 0}.profile-form h2{font-size:22px;font-weight:500;margin:0}.profile-address{resize:vertical}.profile-form input[readonly]{background:#eeeee8;color:#777}.profile-save{width:100%;margin-top:8px}.account-links{margin:28px 0}.account-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #deddd6;font-size:12px}.account-actions{display:flex;gap:10px}.account-actions .btn{flex:1;font-size:10px}.welcome .btn{font-size:10px}
+.account-page{padding:68px 18px 90px;display:grid;place-items:center}.auth-card,.welcome{width:min(440px,100%);background:#f7f5f0;padding:38px}.auth-card h1,.welcome h1{font-size:37px;font-weight:500;margin:10px 0}.auth-card>p,.welcome>p{font-size:11px}.auth-card form{margin-top:24px}.auth-card label{display:block;font-size:10px;color:#777;margin:16px 0}.auth-card input{margin-top:7px}.auth-card .btn{width:100%;margin-top:8px}.password-note,.copied-note{display:block;margin-top:-9px;color:#777;font-size:10px}.password-field{position:relative}.password-field input{padding-right:78px}.confirm-password-field input{padding-right:42px}.confirm-password-field .password-action{right:8px}.password-action{position:absolute;right:42px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:#777;display:grid;place-items:center}.password-action.copy-action{right:8px}.password-action:disabled{opacity:.35}.switch{text-align:center;margin:20px 0 0!important}.switch button{border:0;background:none;text-decoration:underline;font-size:11px;color:inherit}.message{font-size:11px;color:#5e6650}.error{color:#a34835}.account-links{margin:28px 0}.account-links a{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #deddd6;font-size:12px}.account-actions{display:flex;gap:10px}.account-actions .btn{flex:1;font-size:10px}.welcome .btn{font-size:10px}
 </style>
