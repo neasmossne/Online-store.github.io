@@ -7,6 +7,8 @@ function customerUser(user) {
   return {
     name: user.user_metadata?.name || email.split('@')[0] || email,
     email,
+    phone: user.user_metadata?.phone || '',
+    address: user.user_metadata?.address || '',
     role: 'customer',
   }
 }
@@ -138,6 +140,28 @@ export const useAuthStore = defineStore('auth', {
       logout()
       this.isSupabaseAdmin = false
       this.user = data.session ? customerUser(data.user) : null
+    },
+    async updateCustomerProfile(fullName, phone, address) {
+      if (!supabase) throw new Error('Updating profile requires Supabase environment variables.')
+      if (fullName.trim().length < 2) {
+        throw new Error('Please enter your full name.')
+      }
+      if (!this.user) {
+        throw new Error('Please sign in before updating your profile.')
+      }
+
+      const { data, error } = await supabase.auth.updateUser({
+        data: {
+          name: fullName.trim(),
+          phone: phone.trim(),
+          address: address.trim(),
+        },
+      })
+      if (error) {
+        throw new Error(`Unable to update profile: ${error.message}`)
+      }
+
+      this.user = customerUser(data.user)
     },
     async signOut() {
       if (!supabase) {
